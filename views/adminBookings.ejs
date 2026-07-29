@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Manage Bookings | OTMS
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        .page-card {
+            border: none;
+            border-radius: 18px;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 18px;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 1.25rem;
+        }
+
+        .message-cell {
+            min-width: 220px;
+            max-width: 320px;
+            white-space: normal;
+        }
+
+        .person-cell {
+            min-width: 190px;
+        }
+
+        .date-cell {
+            min-width: 130px;
+        }
+
+        .time-cell {
+            min-width: 170px;
+        }
+
+        .action-cell {
+            min-width: 120px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark py-3">
+
+    <div class="container">
+
+        <a
+            href="/admin/dashboard"
+            class="navbar-brand fw-bold"
+        >
+            <i class="fa-solid fa-graduation-cap me-2"></i>
+
+            OTMS Admin
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <span class="text-white d-none d-md-inline">
+
+                <i class="fa-solid fa-user-shield me-1"></i>
+
+                <% if (
+                    typeof currentUser !== "undefined" &&
+                    currentUser
+                ) { %>
+
+                    <%= currentUser.name ||
+                        currentUser.FullName ||
+                        "Administrator"
+                    %>
+
+                <% } else { %>
+
+                    Administrator
+
+                <% } %>
+
+            </span>
+
+            <a
+                href="/logout"
+                class="btn btn-outline-light btn-sm"
+            >
+                <i class="fa-solid fa-right-from-bracket me-1"></i>
+
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<main class="container py-5">
+
+    <div
+        class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"
+    >
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+                Manage Bookings
+            </h1>
+
+            <p class="text-secondary mb-0">
+                Search, filter and manage tutoring bookings.
+            </p>
+
+        </div>
+
+        <a
+            href="/admin/dashboard"
+            class="btn btn-secondary"
+        >
+            <i class="fa-solid fa-arrow-left me-2"></i>
+
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <% if (
+        typeof success !== "undefined" &&
+        success
+    ) { %>
+
+        <div
+            class="alert alert-success alert-dismissible fade show"
+            role="alert"
+        >
+            <i class="fa-solid fa-circle-check me-2"></i>
+
+            <%= success %>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+            ></button>
+
+        </div>
+
+    <% } %>
+
+    <% if (
+        typeof error !== "undefined" &&
+        error
+    ) { %>
+
+        <div
+            class="alert alert-danger alert-dismissible fade show"
+            role="alert"
+        >
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+            <%= error %>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+            ></button>
+
+        </div>
+
+    <% } %>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6 col-xl">
+
+            <div class="card stat-card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-secondary mb-1">
+                                Total Bookings
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                <%= bookingStats.TotalBookings || 0 %>
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon bg-dark-subtle text-dark">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl">
+
+            <div class="card stat-card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-secondary mb-1">
+                                Pending
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                <%= bookingStats.PendingBookings || 0 %>
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon bg-warning-subtle text-warning-emphasis">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl">
+
+            <div class="card stat-card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-secondary mb-1">
+                                Accepted
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                <%= bookingStats.ApprovedBookings || 0 %>
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon bg-success-subtle text-success">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl">
+
+            <div class="card stat-card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-secondary mb-1">
+                                Completed
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                <%= bookingStats.CompletedBookings || 0 %>
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon bg-primary-subtle text-primary">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 col-xl">
+
+            <div class="card stat-card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-secondary mb-1">
+                                Cancelled
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                <%= bookingStats.CancelledBookings || 0 %>
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon bg-secondary-subtle text-secondary">
+
+                            <i class="fa-solid fa-ban"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card page-card shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <form
+                action="/admin/bookings"
+                method="GET"
+                class="row g-3"
+            >
+
+                <div class="col-lg-6">
+
+                    <label
+                        for="search"
+                        class="form-label fw-semibold"
+                    >
+                        Search Bookings
+                    </label>
+
+                    <input
+                        type="search"
+                        id="search"
+                        name="search"
+                        class="form-control"
+                        value="<%= typeof search !== 'undefined' ? search : '' %>"
+                        placeholder="Student, tutor, subject, email or booking ID"
+                    >
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <label
+                        for="status"
+                        class="form-label fw-semibold"
+                    >
+                        Booking Status
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                        class="form-select"
+                    >
+
+                        <option
+                            value=""
+                            <%= !status ? "selected" : "" %>
+                        >
+                            All Statuses
+                        </option>
+
+                        <option
+                            value="Pending"
+                            <%= status === "Pending"
+                                ? "selected"
+                                : ""
+                            %>
+                        >
+                            Pending
+                        </option>
+
+                        <option
+                            value="Approved"
+                            <%= status === "Approved"
+                                ? "selected"
+                                : ""
+                            %>
+                        >
+                            Accepted
+                        </option>
+
+                        <option
+                            value="Rejected"
+                            <%= status === "Rejected"
+                                ? "selected"
+                                : ""
+                            %>
+                        >
+                            Rejected
+                        </option>
+
+                        <option
+                            value="Completed"
+                            <%= status === "Completed"
+                                ? "selected"
+                                : ""
+                            %>
+                        >
+                            Completed
+                        </option>
+
+                        <option
+                            value="Cancelled"
+                            <%= status === "Cancelled"
+                                ? "selected"
+                                : ""
+                            %>
+                        >
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div
+                    class="col-md-6 col-lg-3 d-flex align-items-end gap-2"
+                >
+
+                    <button
+                        type="submit"
+                        class="btn btn-success flex-grow-1"
+                    >
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>
+
+                        Search
+                    </button>
+
+                    <% if (search || status) { %>
+
+                        <a
+                            href="/admin/bookings"
+                            class="btn btn-outline-secondary"
+                            title="Clear filters"
+                        >
+                            <i class="fa-solid fa-xmark"></i>
+                        </a>
+
+                    <% } %>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card page-card shadow-sm">
+
+        <div
+            class="card-header bg-white border-0 p-4 d-flex flex-wrap justify-content-between align-items-center gap-2"
+        >
+
+            <h2 class="h5 fw-bold mb-0">
+                Booking Records
+            </h2>
+
+            <span class="badge text-bg-dark rounded-pill">
+
+                <%= bookings.length %>
+
+                <%= bookings.length === 1
+                    ? "booking"
+                    : "bookings"
+                %>
+
+            </span>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <% if (bookings.length === 0) { %>
+
+                <div class="p-4">
+
+                    <div class="alert alert-info mb-0">
+
+                        <i class="fa-solid fa-circle-info me-2"></i>
+
+                        <% if (search || status) { %>
+
+                            No bookings matched the selected search or filter.
+
+                        <% } else { %>
+
+                            No bookings are currently available.
+
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th class="ps-4">ID</th>
+                                <th>Student</th>
+                                <th>Tutor</th>
+                                <th>Subject</th>
+                                <th>Session Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Student Message</th>
+                                <th>Tutor Response</th>
+                                <th>Created</th>
+                                <th class="text-end pe-4">
+                                    Action
+                                </th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% bookings.forEach(booking => { %>
+
+                                <%
+                                    const bookingStatus =
+                                        String(
+                                            booking.Status || ""
+                                        )
+                                            .trim()
+                                            .toLowerCase();
+
+                                    let badgeClass =
+                                        "text-bg-secondary";
+
+                                    let displayStatus =
+                                        booking.Status ||
+                                        "Unknown";
+
+                                    if (
+                                        bookingStatus ===
+                                        "pending"
+                                    ) {
+                                        badgeClass =
+                                            "text-bg-warning";
+                                    }
+
+                                    if (
+                                        bookingStatus ===
+                                        "approved"
+                                    ) {
+                                        badgeClass =
+                                            "text-bg-success";
+
+                                        displayStatus =
+                                            "Accepted";
+                                    }
+
+                                    if (
+                                        bookingStatus ===
+                                        "completed"
+                                    ) {
+                                        badgeClass =
+                                            "text-bg-primary";
+                                    }
+
+                                    if (
+                                        bookingStatus ===
+                                        "rejected"
+                                    ) {
+                                        badgeClass =
+                                            "text-bg-danger";
+                                    }
+
+                                    if (
+                                        bookingStatus ===
+                                        "cancelled"
+                                    ) {
+                                        badgeClass =
+                                            "text-bg-secondary";
+                                    }
+
+                                    const canCancel =
+                                        bookingStatus ===
+                                            "pending" ||
+                                        bookingStatus ===
+                                            "approved";
+                                %>
+
+                                <tr>
+
+                                    <td class="ps-4 fw-semibold">
+                                        #<%= booking.BookingID %>
+                                    </td>
+
+                                    <td class="person-cell">
+
+                                        <div class="fw-semibold">
+                                            <%= booking.StudentName %>
+                                        </div>
+
+                                        <div class="small text-secondary">
+                                            <%= booking.StudentEmail %>
+                                        </div>
+
+                                    </td>
+
+                                    <td class="person-cell">
+
+                                        <div class="fw-semibold">
+                                            <%= booking.TutorName %>
+                                        </div>
+
+                                        <div class="small text-secondary">
+                                            <%= booking.TutorEmail %>
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+                                        <%= booking.Subject ||
+                                            "Not provided"
+                                        %>
+                                    </td>
+
+                                    <td class="date-cell">
+
+                                        <% if (
+                                            booking.SessionDate
+                                        ) { %>
+
+                                            <%= new Date(
+                                                booking.SessionDate
+                                            ).toLocaleDateString(
+                                                "en-CA",
+                                                {
+                                                    year:
+                                                        "numeric",
+                                                    month:
+                                                        "short",
+                                                    day:
+                                                        "numeric"
+                                                }
+                                            ) %>
+
+                                        <% } else { %>
+
+                                            Not available
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <td class="time-cell">
+
+                                        <% if (
+                                            booking.StartTime &&
+                                            booking.EndTime
+                                        ) { %>
+
+                                            <%= booking.StartTime %>
+                                            –
+                                            <%= booking.EndTime %>
+
+                                        <% } else { %>
+
+                                            Not available
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="badge <%= badgeClass %>"
+                                        >
+                                            <%= displayStatus %>
+                                        </span>
+
+                                    </td>
+
+                                    <td class="message-cell">
+                                        <%= booking.StudentMessage ||
+                                            "No message"
+                                        %>
+                                    </td>
+
+                                    <td class="message-cell">
+                                        <%= booking.TutorResponse ||
+                                            "No response"
+                                        %>
+                                    </td>
+
+                                    <td class="date-cell">
+
+                                        <% if (
+                                            booking.CreatedAt
+                                        ) { %>
+
+                                            <%= new Date(
+                                                booking.CreatedAt
+                                            ).toLocaleDateString(
+                                                "en-CA",
+                                                {
+                                                    year:
+                                                        "numeric",
+                                                    month:
+                                                        "short",
+                                                    day:
+                                                        "numeric"
+                                                }
+                                            ) %>
+
+                                        <% } else { %>
+
+                                            Not available
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <td class="text-end pe-4 action-cell">
+
+                                        <% if (canCancel) { %>
+
+                                            <button
+                                                type="button"
+                                                class="btn btn-outline-danger btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#cancelBookingModal"
+                                                data-booking-id="<%= booking.BookingID %>"
+                                                data-student-name="<%= booking.StudentName %>"
+                                                data-tutor-name="<%= booking.TutorName %>"
+                                                data-subject="<%= booking.Subject || 'Not provided' %>"
+                                                data-session-date="<%= booking.SessionDate ? new Date(booking.SessionDate).toLocaleDateString('en-CA') : 'Not available' %>"
+                                            >
+                                                <i class="fa-solid fa-ban me-1"></i>
+
+                                                Cancel
+                                            </button>
+
+                                        <% } else { %>
+
+                                            <span class="text-secondary small">
+                                                No action
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div
+    class="modal fade"
+    id="cancelBookingModal"
+    tabindex="-1"
+    aria-labelledby="cancelBookingModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2
+                    class="modal-title fs-5"
+                    id="cancelBookingModalLabel"
+                >
+                    Cancel Booking
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="alert alert-warning">
+
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+
+                    Are you sure you want to cancel this booking?
+
+                </div>
+
+                <dl class="row mb-0">
+
+                    <dt class="col-sm-4">
+                        Booking ID
+                    </dt>
+
+                    <dd
+                        class="col-sm-8"
+                        id="modalBookingId"
+                    ></dd>
+
+                    <dt class="col-sm-4">
+                        Student
+                    </dt>
+
+                    <dd
+                        class="col-sm-8"
+                        id="modalStudentName"
+                    ></dd>
+
+                    <dt class="col-sm-4">
+                        Tutor
+                    </dt>
+
+                    <dd
+                        class="col-sm-8"
+                        id="modalTutorName"
+                    ></dd>
+
+                    <dt class="col-sm-4">
+                        Subject
+                    </dt>
+
+                    <dd
+                        class="col-sm-8"
+                        id="modalSubject"
+                    ></dd>
+
+                    <dt class="col-sm-4">
+                        Session Date
+                    </dt>
+
+                    <dd
+                        class="col-sm-8"
+                        id="modalSessionDate"
+                    ></dd>
+
+                </dl>
+
+                <p class="text-danger small mb-0 mt-3">
+                    The booking status will be changed to Cancelled.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Keep Booking
+                </button>
+
+                <form
+                    id="cancelBookingForm"
+                    method="POST"
+                >
+
+                    <input
+                        type="hidden"
+                        name="search"
+                        value="<%= typeof search !== 'undefined' ? search : '' %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="status"
+                        value="<%= typeof status !== 'undefined' ? status : '' %>"
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                    >
+                        <i class="fa-solid fa-ban me-2"></i>
+
+                        Yes, Cancel Booking
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+></script>
+
+<script>
+    const cancelBookingModal =
+        document.getElementById(
+            "cancelBookingModal"
+        );
+
+    if (cancelBookingModal) {
+        cancelBookingModal.addEventListener(
+            "show.bs.modal",
+            function (event) {
+                const button =
+                    event.relatedTarget;
+
+                const bookingId =
+                    button.getAttribute(
+                        "data-booking-id"
+                    );
+
+                const studentName =
+                    button.getAttribute(
+                        "data-student-name"
+                    );
+
+                const tutorName =
+                    button.getAttribute(
+                        "data-tutor-name"
+                    );
+
+                const subject =
+                    button.getAttribute(
+                        "data-subject"
+                    );
+
+                const sessionDate =
+                    button.getAttribute(
+                        "data-session-date"
+                    );
+
+                document.getElementById(
+                    "modalBookingId"
+                ).textContent =
+                    "#" + bookingId;
+
+                document.getElementById(
+                    "modalStudentName"
+                ).textContent =
+                    studentName;
+
+                document.getElementById(
+                    "modalTutorName"
+                ).textContent =
+                    tutorName;
+
+                document.getElementById(
+                    "modalSubject"
+                ).textContent =
+                    subject;
+
+                document.getElementById(
+                    "modalSessionDate"
+                ).textContent =
+                    sessionDate;
+
+                document.getElementById(
+                    "cancelBookingForm"
+                ).action =
+                    "/admin/bookings/" +
+                    bookingId +
+                    "/cancel";
+            }
+        );
+    }
+</script>
+
+</body>
+
+</html>

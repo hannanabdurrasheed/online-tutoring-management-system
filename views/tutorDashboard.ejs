@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tutor Dashboard | OTMS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .statistics-card {
+            border: none;
+            border-radius: 16px;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .statistics-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .statistics-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.7rem;
+        }
+
+        .dashboard-card {
+            border-radius: 18px;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard-icon {
+            font-size: 3.5rem;
+        }
+
+        .rating-stars {
+            white-space: nowrap;
+        }
+
+        footer {
+            margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary py-3">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/tutor/dashboard"
+        >
+            OTMS Tutor Dashboard
+        </a>
+
+        <div class="text-white">
+
+            <i class="fa-solid fa-user-circle me-2"></i>
+
+            Welcome,
+
+            <strong>
+                <%= user.name %>
+            </strong>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<main class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            Tutor Dashboard
+        </h1>
+
+        <p class="text-secondary">
+            Manage your tutoring profile, availability and booking requests.
+        </p>
+
+    </div>
+
+    <section class="mb-5">
+
+        <h2 class="fw-bold mb-4">
+
+            <i class="fa-solid fa-chart-column me-2 text-primary"></i>
+
+            Dashboard Overview
+
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="card statistics-card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <p class="text-secondary mb-1">
+                                    Total Bookings
+                                </p>
+
+                                <h2 class="fw-bold mb-0">
+                                    <%= stats.totalBookings %>
+                                </h2>
+
+                            </div>
+
+                            <div class="statistics-icon bg-primary-subtle text-primary">
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="card statistics-card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <p class="text-secondary mb-1">
+                                    Pending Requests
+                                </p>
+
+                                <h2 class="fw-bold mb-0">
+                                    <%= stats.pendingRequests %>
+                                </h2>
+
+                            </div>
+
+                            <div class="statistics-icon bg-warning-subtle text-warning">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="card statistics-card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <p class="text-secondary mb-1">
+                                    Approved Sessions
+                                </p>
+
+                                <h2 class="fw-bold mb-0">
+                                    <%= stats.approvedSessions %>
+                                </h2>
+
+                            </div>
+
+                            <div class="statistics-icon bg-info-subtle text-info">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="card statistics-card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <p class="text-secondary mb-1">
+                                    Completed Sessions
+                                </p>
+
+                                <h2 class="fw-bold mb-0">
+                                    <%= stats.completedSessions %>
+                                </h2>
+
+                            </div>
+
+                            <div class="statistics-icon bg-success-subtle text-success">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row g-4 mt-1">
+
+            <div class="col-md-6">
+
+                <div class="card statistics-card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <p class="text-secondary mb-1">
+                                    Average Rating
+                                </p>
+
+                                <h2 class="fw-bold mb-1">
+
+                                    <%= Number(
+                                        stats.averageRating
+                                    ).toFixed(1) %>
+
+                                    <small class="fs-6 text-secondary">
+                                        / 5
+                                    </small>
+
+                                </h2>
+
+                                <p class="text-secondary mb-2">
+
+                                    Based on
+                                    <%= stats.totalReviews %>
+
+                                    <%= stats.totalReviews === 1
+                                        ? "review"
+                                        : "reviews" %>
+
+                                </p>
+
+                                <% if (stats.totalReviews > 0) { %>
+
+                                    <div class="rating-stars text-warning fs-5">
+
+                                        <% for (
+                                            let star = 1;
+                                            star <= 5;
+                                            star++
+                                        ) { %>
+
+                                            <i
+                                                class="<%= star <= Math.round(
+                                                    stats.averageRating
+                                                )
+                                                    ? 'fa-solid'
+                                                    : 'fa-regular' %> fa-star"
+                                            ></i>
+
+                                        <% } %>
+
+                                    </div>
+
+                                <% } else { %>
+
+                                    <span class="text-secondary">
+                                        No ratings yet.
+                                    </span>
+
+                                <% } %>
+
+                            </div>
+
+                            <div class="statistics-icon bg-warning-subtle text-warning">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card statistics-card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold mb-3">
+
+                            <i class="fa-solid fa-list-check me-2 text-primary"></i>
+
+                            Booking Summary
+
+                        </h5>
+
+                        <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+
+                            <span class="text-secondary">
+                                Pending
+                            </span>
+
+                            <strong>
+                                <%= stats.pendingRequests %>
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+
+                            <span class="text-secondary">
+                                Approved
+                            </span>
+
+                            <strong>
+                                <%= stats.approvedSessions %>
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <span class="text-secondary">
+                                Completed
+                            </span>
+
+                            <strong>
+                                <%= stats.completedSessions %>
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2 class="fw-bold mb-4">
+
+            <i class="fa-solid fa-list me-2 text-primary"></i>
+
+            Tutor Management
+
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card dashboard-card shadow border-0">
+
+                    <div class="card-body text-center p-4">
+
+                        <i class="fa-solid fa-id-card dashboard-icon text-primary mb-3"></i>
+
+                        <h4>
+                            My Profile
+                        </h4>
+
+                        <p class="text-secondary">
+                            Create or edit your tutor profile.
+                        </p>
+
+                        <a
+                            href="/tutor/profile"
+                            class="btn btn-primary w-100"
+                        >
+                            Open
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card dashboard-card shadow border-0">
+
+                    <div class="card-body text-center p-4">
+
+                        <i class="fa-solid fa-calendar-days dashboard-icon text-success mb-3"></i>
+
+                        <h4>
+                            Availability
+                        </h4>
+
+                        <p class="text-secondary">
+                            Manage your available tutoring schedule.
+                        </p>
+
+                        <a
+                            href="/tutor/availability"
+                            class="btn btn-success w-100"
+                        >
+                            Open
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card dashboard-card shadow border-0">
+
+                    <div class="card-body text-center p-4">
+
+                        <i class="fa-solid fa-book-open dashboard-icon text-warning mb-3"></i>
+
+                        <h4>
+                            Booking Requests
+                        </h4>
+
+                        <p class="text-secondary">
+                            View, accept or reject student booking requests.
+                        </p>
+
+                        <a
+                            href="/tutor/bookings"
+                            class="btn btn-warning w-100"
+                        >
+
+                            Open
+
+                            <% if (stats.pendingRequests > 0) { %>
+
+                                <span class="badge bg-danger ms-1">
+                                    <%= stats.pendingRequests %>
+                                </span>
+
+                            <% } %>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card dashboard-card shadow border-0">
+
+                    <div class="card-body text-center p-4">
+
+                        <i class="fa-solid fa-right-from-bracket dashboard-icon text-danger mb-3"></i>
+
+                        <h4>
+                            Logout
+                        </h4>
+
+                        <p class="text-secondary">
+                            Securely sign out of your account.
+                        </p>
+
+                        <a
+                            href="/logout"
+                            class="btn btn-danger w-100"
+                        >
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="bg-dark text-white text-center py-4">
+
+    <p class="mb-1 fw-bold">
+        OTMS
+    </p>
+
+    <p class="mb-1">
+        Online Tutoring Management System
+    </p>
+
+    <small>
+        © 2026 Algoma University Software Engineering Project
+    </small>
+
+</footer>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+></script>
+
+</body>
+
+</html>

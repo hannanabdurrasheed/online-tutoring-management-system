@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tutor Details | OTMS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .profile-card {
+            border-radius: 18px;
+        }
+
+        .profile-icon {
+            font-size: 4rem;
+        }
+
+        .review-card {
+            border-radius: 14px;
+        }
+
+        .rating-stars {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary py-3">
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/student/dashboard"
+        >
+            OTMS Student Dashboard
+        </a>
+
+        <a
+            href="/logout"
+            class="btn btn-outline-light"
+        >
+            <i class="fa-solid fa-right-from-bracket me-1"></i>
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <div class="card profile-card border-0 shadow">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+
+                        <i
+                            class="fa-solid fa-chalkboard-user profile-icon text-primary"
+                        ></i>
+
+                        <h1 class="fw-bold mt-3">
+                            <%= tutor.FullName %>
+                        </h1>
+
+                        <span class="badge bg-primary fs-6">
+                            <%= tutor.Subject || "Subject not provided" %>
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <h5 class="fw-bold">
+                                <i
+                                    class="fa-solid fa-graduation-cap me-2 text-primary"
+                                ></i>
+                                Qualification
+                            </h5>
+
+                            <p class="text-secondary">
+                                <%= tutor.Qualification || "Not provided" %>
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <h5 class="fw-bold">
+                                <i
+                                    class="fa-solid fa-dollar-sign me-2 text-primary"
+                                ></i>
+                                Hourly Rate
+                            </h5>
+
+                            <p class="text-secondary">
+
+                                <% if (
+                                    tutor.HourlyRate !== null &&
+                                    tutor.HourlyRate !== undefined
+                                ) { %>
+
+                                    $<%= Number(
+                                        tutor.HourlyRate
+                                    ).toFixed(2) %>
+
+                                <% } else { %>
+
+                                    Not provided
+
+                                <% } %>
+
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <h5 class="fw-bold">
+                                <i
+                                    class="fa-solid fa-star me-2 text-warning"
+                                ></i>
+                                Rating
+                            </h5>
+
+                            <% if (
+                                Number(tutor.TotalReviews || 0) > 0
+                            ) { %>
+
+                                <div class="rating-stars mb-1">
+
+                                    <% for (
+                                        let star = 1;
+                                        star <= 5;
+                                        star++
+                                    ) { %>
+
+                                        <i
+                                            class="<%= star <= Math.round(
+                                                Number(tutor.AverageRating || 0)
+                                            )
+                                                ? 'fa-solid'
+                                                : 'fa-regular' %> fa-star text-warning"
+                                        ></i>
+
+                                    <% } %>
+
+                                </div>
+
+                                <p class="text-secondary mb-0">
+
+                                    <strong>
+                                        <%= Number(
+                                            tutor.AverageRating || 0
+                                        ).toFixed(1) %>
+                                    </strong>
+
+                                    out of 5
+
+                                </p>
+
+                                <small class="text-secondary">
+
+                                    Based on
+                                    <%= tutor.TotalReviews %>
+
+                                    <%= Number(tutor.TotalReviews) === 1
+                                        ? "review"
+                                        : "reviews" %>
+
+                                </small>
+
+                            <% } else { %>
+
+                                <p class="text-secondary">
+                                    No reviews yet.
+                                </p>
+
+                            <% } %>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <h5 class="fw-bold">
+                                <i
+                                    class="fa-solid fa-envelope me-2 text-primary"
+                                ></i>
+                                Email
+                            </h5>
+
+                            <p class="text-secondary">
+                                <%= tutor.Email || "Not provided" %>
+                            </p>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <h5 class="fw-bold">
+                                <i
+                                    class="fa-solid fa-user me-2 text-primary"
+                                ></i>
+                                Biography
+                            </h5>
+
+                            <p class="text-secondary mb-0">
+                                <%= tutor.Biography ||
+                                    "No biography provided." %>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <section>
+
+                        <div
+                            class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3"
+                        >
+
+                            <h3 class="fw-bold mb-0">
+                                <i
+                                    class="fa-solid fa-comments me-2 text-primary"
+                                ></i>
+                                Student Reviews
+                            </h3>
+
+                            <span class="badge bg-primary fs-6">
+
+                                <%= tutor.TotalReviews || 0 %>
+
+                                <%= Number(
+                                    tutor.TotalReviews || 0
+                                ) === 1
+                                    ? "Review"
+                                    : "Reviews" %>
+
+                            </span>
+
+                        </div>
+
+                        <% if (
+                            typeof reviews === "undefined" ||
+                            !reviews ||
+                            reviews.length === 0
+                        ) { %>
+
+                            <div class="alert alert-info mb-0">
+                                <i
+                                    class="fa-solid fa-circle-info me-1"
+                                ></i>
+                                This tutor has not received any reviews yet.
+                            </div>
+
+                        <% } else { %>
+
+                            <div class="d-flex flex-column gap-3">
+
+                                <% reviews.forEach(review => { %>
+
+                                    <div
+                                        class="card review-card border-0 bg-light"
+                                    >
+
+                                        <div class="card-body">
+
+                                            <div
+                                                class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3"
+                                            >
+
+                                                <div>
+
+                                                    <h6 class="fw-bold mb-1">
+
+                                                        <i
+                                                            class="fa-solid fa-circle-user me-1 text-primary"
+                                                        ></i>
+
+                                                        <%= review.StudentName ||
+                                                            "Student" %>
+
+                                                    </h6>
+
+                                                    <div
+                                                        class="rating-stars text-warning"
+                                                    >
+
+                                                        <% for (
+                                                            let star = 1;
+                                                            star <= 5;
+                                                            star++
+                                                        ) { %>
+
+                                                            <i
+                                                                class="<%= star <= Number(
+                                                                    review.Rating
+                                                                )
+                                                                    ? 'fa-solid'
+                                                                    : 'fa-regular' %> fa-star"
+                                                            ></i>
+
+                                                        <% } %>
+
+                                                    </div>
+
+                                                </div>
+
+                                                <small class="text-secondary">
+
+                                                    <% if (
+                                                        review.CreatedAt
+                                                    ) { %>
+
+                                                        <%= new Date(
+                                                            review.CreatedAt
+                                                        ).toLocaleDateString(
+                                                            "en-US",
+                                                            {
+                                                                year: "numeric",
+                                                                month: "long",
+                                                                day: "numeric"
+                                                            }
+                                                        ) %>
+
+                                                    <% } %>
+
+                                                </small>
+
+                                            </div>
+
+                                            <p class="text-secondary mb-0">
+                                                <%= review.Review ||
+                                                    "No written comment provided." %>
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                <% }) %>
+
+                            </div>
+
+                        <% } %>
+
+                    </section>
+
+                    <hr class="my-4">
+
+                    <a
+                        href="/student/book/<%= tutor.TutorProfileID %>"
+                        class="btn btn-success w-100 py-2"
+                    >
+                        <i
+                            class="fa-solid fa-calendar-check me-2"
+                        ></i>
+                        Book This Tutor
+                    </a>
+
+                    <div class="text-center mt-4">
+
+                        <a
+                            href="/student/tutors"
+                            class="text-decoration-none"
+                        >
+                            <i
+                                class="fa-solid fa-arrow-left me-1"
+                            ></i>
+                            Back to Tutors
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="bg-dark text-white text-center py-4 mt-5">
+
+    <p class="mb-1 fw-bold">
+        OTMS
+    </p>
+
+    <p class="mb-1">
+        Online Tutoring Management System
+    </p>
+
+    <small>
+        © 2026 Algoma University Software Engineering Project
+    </small>
+
+</footer>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+></script>
+
+</body>
+</html>

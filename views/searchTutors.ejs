@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Tutors | OTMS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .tutor-card {
+            border-radius: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tutor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary py-3">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/student/dashboard">
+            OTMS Student Dashboard
+        </a>
+
+        <a href="/logout" class="btn btn-outline-light">
+            <i class="fa-solid fa-right-from-bracket me-1"></i>
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <div class="text-center mb-4">
+
+        <h1 class="fw-bold">
+            Search Tutors
+        </h1>
+
+        <p class="text-secondary">
+            Search tutors by name or subject.
+        </p>
+
+    </div>
+
+    <div class="row justify-content-center mb-5">
+
+        <div class="col-lg-8">
+
+            <div class="input-group input-group-lg">
+
+                <span class="input-group-text">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="form-control"
+                    placeholder="Search by tutor name or subject"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <% if (tutors.length === 0) { %>
+
+        <div class="alert alert-info text-center">
+            No tutor profiles are available yet.
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4" id="tutorList">
+
+            <% tutors.forEach(tutor => { %>
+
+                <div
+                    class="col-md-6 col-lg-4 tutor-item"
+                    data-name="<%= tutor.FullName.toLowerCase() %>"
+                    data-subject="<%= tutor.Subject.toLowerCase() %>"
+                >
+
+                    <div class="card tutor-card border-0 shadow-sm h-100">
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <div class="text-center mb-3">
+
+                                <i class="fa-solid fa-chalkboard-user fa-3x text-primary"></i>
+
+                                <h4 class="fw-bold mt-3">
+                                    <%= tutor.FullName %>
+                                </h4>
+
+                                <span class="badge bg-primary">
+                                    <%= tutor.Subject %>
+                                </span>
+
+                            </div>
+
+                            <p>
+                                <strong>Qualification:</strong><br>
+                                <%= tutor.Qualification || "Not provided" %>
+                            </p>
+
+                            <p>
+                                <strong>Hourly Rate:</strong><br>
+
+                                <% if (tutor.HourlyRate !== null) { %>
+                                    $<%= Number(tutor.HourlyRate).toFixed(2) %>
+                                <% } else { %>
+                                    Not provided
+                                <% } %>
+                            </p>
+
+                            <p>
+                                <strong>Rating:</strong><br>
+                                <%= Number(tutor.AverageRating || 0).toFixed(1) %> / 5
+                            </p>
+
+                            <p class="text-secondary">
+                                <%= tutor.Biography
+                                    ? tutor.Biography.substring(0, 120)
+                                    : "No biography provided."
+                                %>
+
+                                <%= tutor.Biography &&
+                                    tutor.Biography.length > 120
+                                    ? "..."
+                                    : ""
+                                %>
+                            </p>
+
+                            <a
+                                href="/student/tutors/<%= tutor.TutorProfileID %>"
+                                class="btn btn-primary w-100 mt-auto"
+                            >
+                                <i class="fa-solid fa-eye me-2"></i>
+                                View Tutor
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+        <div
+            id="noSearchResults"
+            class="alert alert-warning text-center d-none mt-4"
+        >
+            No tutors match your search.
+        </div>
+
+    <% } %>
+
+    <div class="text-center mt-5">
+
+        <a href="/student/dashboard" class="text-decoration-none">
+            <i class="fa-solid fa-arrow-left me-1"></i>
+            Return to Student Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="bg-dark text-white text-center py-4 mt-5">
+
+    <p class="mb-1 fw-bold">
+        OTMS
+    </p>
+
+    <p class="mb-1">
+        Online Tutoring Management System
+    </p>
+
+    <small>
+        © 2026 Algoma University Software Engineering Project
+    </small>
+
+</footer>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const tutorItems = document.querySelectorAll(".tutor-item");
+    const noSearchResults = document.getElementById("noSearchResults");
+
+    searchInput.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleTutors = 0;
+
+        tutorItems.forEach(function (item) {
+            const tutorName = item.dataset.name;
+            const tutorSubject = item.dataset.subject;
+
+            const matchesSearch =
+                tutorName.includes(searchValue) ||
+                tutorSubject.includes(searchValue);
+
+            if (matchesSearch) {
+                item.classList.remove("d-none");
+                visibleTutors++;
+            } else {
+                item.classList.add("d-none");
+            }
+        });
+
+        if (visibleTutors === 0) {
+            noSearchResults.classList.remove("d-none");
+        } else {
+            noSearchResults.classList.add("d-none");
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

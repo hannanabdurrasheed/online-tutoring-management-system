@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Bookings | OTMS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .booking-table {
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .page-card {
+            border-radius: 18px;
+        }
+
+        .action-column {
+            min-width: 150px;
+        }
+
+        .review-stars {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary py-3">
+    <div class="container">
+
+        <a
+            href="/student/dashboard"
+            class="navbar-brand fw-bold"
+        >
+            OTMS Student Dashboard
+        </a>
+
+        <div class="d-flex gap-2">
+
+            <a
+                href="/student/dashboard"
+                class="btn btn-outline-light"
+            >
+                <i class="fa-solid fa-arrow-left me-1"></i>
+                Dashboard
+            </a>
+
+            <a
+                href="/logout"
+                class="btn btn-light"
+            >
+                <i class="fa-solid fa-right-from-bracket me-1"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <div class="card border-0 shadow-sm page-card">
+
+        <div class="card-body p-4">
+
+            <div
+                class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4"
+            >
+
+                <div>
+                    <h1 class="fw-bold mb-1">
+                        My Bookings
+                    </h1>
+
+                    <p class="text-secondary mb-0">
+                        View your tutoring sessions and booking status.
+                    </p>
+                </div>
+
+                <a
+                    href="/student/tutors"
+                    class="btn btn-primary"
+                >
+                    <i class="fa-solid fa-magnifying-glass me-1"></i>
+                    Find Tutors
+                </a>
+
+            </div>
+
+            <% if (
+                typeof success !== "undefined" &&
+                success
+            ) { %>
+
+                <div
+                    class="alert alert-success alert-dismissible fade show"
+                    role="alert"
+                >
+                    <i class="fa-solid fa-circle-check me-1"></i>
+                    Booking created successfully.
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+            <% } %>
+
+            <% if (
+                typeof reviewSuccess !== "undefined" &&
+                reviewSuccess
+            ) { %>
+
+                <div
+                    class="alert alert-success alert-dismissible fade show"
+                    role="alert"
+                >
+                    <i class="fa-solid fa-star me-1"></i>
+                    Your review was submitted successfully.
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+            <% } %>
+
+            <% if (
+                typeof reviewError !== "undefined" &&
+                reviewError
+            ) { %>
+
+                <div
+                    class="alert alert-warning alert-dismissible fade show"
+                    role="alert"
+                >
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                    <%= reviewError %>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+            <% } %>
+
+            <% if (
+                !bookings ||
+                bookings.length === 0
+            ) { %>
+
+                <div class="alert alert-info mb-0">
+                    <i class="fa-solid fa-circle-info me-1"></i>
+                    You do not have any bookings yet.
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive shadow-sm booking-table">
+
+                    <table
+                        class="table table-bordered table-hover align-middle mb-0"
+                    >
+
+                        <thead class="table-primary">
+
+                            <tr>
+                                <th>Tutor</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Start</th>
+                                <th>End</th>
+                                <th>Status</th>
+                                <th>Tutor Response</th>
+
+                                <th class="action-column">
+                                    Action
+                                </th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% bookings.forEach(booking => { %>
+
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            <%= booking.TutorName %>
+                                        </strong>
+
+                                        <% if (
+                                            booking.TutorEmail
+                                        ) { %>
+
+                                            <div class="small text-secondary">
+                                                <%= booking.TutorEmail %>
+                                            </div>
+
+                                        <% } %>
+                                    </td>
+
+                                    <td>
+                                        <%= booking.Subject %>
+                                    </td>
+
+                                    <td>
+                                        <%= new Date(
+                                            booking.SessionDate
+                                        ).toLocaleDateString(
+                                            "en-US"
+                                        ) %>
+                                    </td>
+
+                                    <td>
+                                        <%= new Date(
+                                            booking.StartTime
+                                        ).toLocaleTimeString(
+                                            "en-US",
+                                            {
+                                                hour: "2-digit",
+                                                minute: "2-digit"
+                                            }
+                                        ) %>
+                                    </td>
+
+                                    <td>
+                                        <%= new Date(
+                                            booking.EndTime
+                                        ).toLocaleTimeString(
+                                            "en-US",
+                                            {
+                                                hour: "2-digit",
+                                                minute: "2-digit"
+                                            }
+                                        ) %>
+                                    </td>
+
+                                    <td>
+
+                                        <% if (
+                                            booking.Status === "Pending"
+                                        ) { %>
+
+                                            <span
+                                                class="badge bg-warning text-dark"
+                                            >
+                                                Pending
+                                            </span>
+
+                                        <% } else if (
+                                            booking.Status === "Approved"
+                                        ) { %>
+
+                                            <span class="badge bg-success">
+                                                Accepted
+                                            </span>
+
+                                        <% } else if (
+                                            booking.Status === "Rejected"
+                                        ) { %>
+
+                                            <span class="badge bg-danger">
+                                                Rejected
+                                            </span>
+
+                                        <% } else if (
+                                            booking.Status === "Completed"
+                                        ) { %>
+
+                                            <span class="badge bg-primary">
+                                                Completed
+                                            </span>
+
+                                        <% } else if (
+                                            booking.Status === "Cancelled"
+                                        ) { %>
+
+                                            <span class="badge bg-secondary">
+                                                Cancelled
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-dark">
+                                                <%= booking.Status %>
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <td>
+                                        <%= booking.TutorResponse ||
+                                            "No response provided." %>
+                                    </td>
+
+                                    <td>
+
+                                        <% if (
+                                            booking.Status === "Completed" &&
+                                            Number(booking.HasReview) === 0
+                                        ) { %>
+
+                                            <a
+                                                href="/student/bookings/<%= booking.BookingID %>/review"
+                                                class="btn btn-sm btn-primary"
+                                            >
+                                                <i class="fa-solid fa-star me-1"></i>
+                                                Leave Review
+                                            </a>
+
+                                        <% } else if (
+                                            booking.Status === "Completed" &&
+                                            Number(booking.HasReview) === 1
+                                        ) { %>
+
+                                            <div>
+                                                <span class="badge bg-success mb-1">
+                                                    <i class="fa-solid fa-circle-check me-1"></i>
+                                                    Reviewed
+                                                </span>
+
+                                                <% if (
+                                                    booking.Rating
+                                                ) { %>
+
+                                                    <div
+                                                        class="small text-warning review-stars"
+                                                        title="<%= booking.Rating %> out of 5 stars"
+                                                    >
+
+                                                        <% for (
+                                                            let star = 1;
+                                                            star <= 5;
+                                                            star++
+                                                        ) { %>
+
+                                                            <i
+                                                                class="<%= star <= Number(booking.Rating)
+                                                                    ? 'fa-solid'
+                                                                    : 'fa-regular' %> fa-star"
+                                                            ></i>
+
+                                                        <% } %>
+
+                                                    </div>
+
+                                                <% } %>
+                                            </div>
+
+                                        <% } else { %>
+
+                                            <span class="text-secondary">
+                                                No action
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+></script>
+
+</body>
+</html>

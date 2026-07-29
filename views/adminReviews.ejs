@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tutor Reviews | OTMS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        .page-card {
+            border: none;
+            border-radius: 18px;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            white-space: nowrap;
+        }
+
+        .review-cell {
+            min-width: 240px;
+            max-width: 360px;
+            white-space: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark py-3">
+
+    <div class="container">
+
+        <a
+            href="/admin/dashboard"
+            class="navbar-brand fw-bold"
+        >
+            <i class="fa-solid fa-graduation-cap me-2"></i>
+            OTMS Admin
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <span class="text-white d-none d-md-inline">
+
+                <i class="fa-solid fa-user-shield me-1"></i>
+
+                <% if (
+                    typeof currentUser !== "undefined" &&
+                    currentUser
+                ) { %>
+
+                    <%= currentUser.name ||
+                        currentUser.FullName ||
+                        "Administrator"
+                    %>
+
+                <% } else { %>
+
+                    Administrator
+
+                <% } %>
+
+            </span>
+
+            <a
+                href="/logout"
+                class="btn btn-outline-light btn-sm"
+            >
+                <i class="fa-solid fa-right-from-bracket me-1"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<main class="container py-5">
+
+    <div
+        class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"
+    >
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+                Tutor Reviews
+            </h1>
+
+            <p class="text-secondary mb-0">
+                View tutor ratings and feedback submitted by students.
+            </p>
+
+        </div>
+
+        <a
+            href="/admin/dashboard"
+            class="btn btn-secondary"
+        >
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="card page-card shadow-sm">
+
+        <div
+            class="card-header bg-white border-0 p-4 d-flex justify-content-between align-items-center"
+        >
+
+            <h2 class="h5 fw-bold mb-0">
+                Review Records
+            </h2>
+
+            <span class="badge text-bg-info rounded-pill">
+
+                <%= reviews.length %>
+
+                <%= reviews.length === 1
+                    ? "review"
+                    : "reviews"
+                %>
+
+            </span>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <% if (reviews.length === 0) { %>
+
+                <div class="p-4">
+
+                    <div class="alert alert-info mb-0">
+
+                        <i class="fa-solid fa-circle-info me-2"></i>
+
+                        No tutor reviews are currently available.
+
+                    </div>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th class="ps-4">Review ID</th>
+                                <th>Booking ID</th>
+                                <th>Student</th>
+                                <th>Tutor</th>
+                                <th>Subject</th>
+                                <th>Session Date</th>
+                                <th>Rating</th>
+                                <th>Review</th>
+                                <th class="pe-4">Submitted</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% reviews.forEach(review => { %>
+
+                                <tr>
+
+                                    <td class="ps-4">
+                                        <%= review.ReviewID %>
+                                    </td>
+
+                                    <td>
+                                        <%= review.BookingID %>
+                                    </td>
+
+                                    <td>
+
+                                        <div class="fw-semibold">
+                                            <%= review.StudentName %>
+                                        </div>
+
+                                        <div class="small text-secondary">
+                                            <%= review.StudentEmail %>
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="fw-semibold">
+                                            <%= review.TutorName %>
+                                        </div>
+
+                                        <div class="small text-secondary">
+                                            <%= review.TutorEmail %>
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+                                        <%= review.Subject ||
+                                            "Not provided"
+                                        %>
+                                    </td>
+
+                                    <td>
+
+                                        <% if (review.SessionDate) { %>
+
+                                            <%= new Date(
+                                                review.SessionDate
+                                            ).toLocaleDateString(
+                                                "en-CA",
+                                                {
+                                                    year: "numeric",
+                                                    month: "short",
+                                                    day: "numeric"
+                                                }
+                                            ) %>
+
+                                        <% } else { %>
+
+                                            Not available
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="rating-stars">
+
+                                            <% for (
+                                                let star = 1;
+                                                star <= 5;
+                                                star++
+                                            ) { %>
+
+                                                <% if (
+                                                    star <= Number(
+                                                        review.Rating || 0
+                                                    )
+                                                ) { %>
+
+                                                    <i
+                                                        class="fa-solid fa-star"
+                                                    ></i>
+
+                                                <% } else { %>
+
+                                                    <i
+                                                        class="fa-regular fa-star"
+                                                    ></i>
+
+                                                <% } %>
+
+                                            <% } %>
+
+                                        </div>
+
+                                        <div class="small text-secondary">
+                                            <%= Number(
+                                                review.Rating || 0
+                                            ) %>
+                                            / 5
+                                        </div>
+
+                                    </td>
+
+                                    <td class="review-cell">
+                                        <%= review.Review ||
+                                            "No written review"
+                                        %>
+                                    </td>
+
+                                    <td class="pe-4">
+
+                                        <% if (review.CreatedAt) { %>
+
+                                            <%= new Date(
+                                                review.CreatedAt
+                                            ).toLocaleDateString(
+                                                "en-CA",
+                                                {
+                                                    year: "numeric",
+                                                    month: "short",
+                                                    day: "numeric"
+                                                }
+                                            ) %>
+
+                                        <% } else { %>
+
+                                            Not available
+
+                                        <% } %>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+></script>
+
+</body>
+
+</html>

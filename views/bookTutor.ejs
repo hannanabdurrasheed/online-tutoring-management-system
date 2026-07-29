@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book Tutor</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2 class="mb-4">
+Book <%= tutor.FullName %>
+</h2>
+
+<% if(error){ %>
+
+<div class="alert alert-danger">
+<%= error %>
+</div>
+
+<% } %>
+
+<form
+action="/student/book/<%= tutor.TutorProfileID %>"
+method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+Available Time Slots
+</label>
+
+<select
+name="availabilityId"
+class="form-select"
+required>
+
+<option value="">
+Select a time slot
+</option>
+
+<% availability.forEach(slot=>{ %>
+
+<option value="<%= slot.AvailabilityID %>">
+
+<%= new Date(slot.AvailableDate).toLocaleDateString() %>
+
+|
+
+<%= new Date(slot.StartTime).toLocaleTimeString([],{
+hour:"2-digit",
+minute:"2-digit"
+}) %>
+
+-
+
+<%= new Date(slot.EndTime).toLocaleTimeString([],{
+hour:"2-digit",
+minute:"2-digit"
+}) %>
+
+</option>
+
+<% }) %>
+
+</select>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Message to Tutor
+
+</label>
+
+<textarea
+name="studentMessage"
+class="form-control"
+rows="4"></textarea>
+
+</div>
+
+<button
+class="btn btn-success w-100">
+
+Book Session
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

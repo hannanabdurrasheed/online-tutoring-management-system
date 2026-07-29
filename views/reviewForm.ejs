@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Leave a Review | OTMS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .review-card {
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 18px;
+        }
+
+        .star-option input {
+            display: none;
+        }
+
+        .star-option label {
+            cursor: pointer;
+            font-size: 2rem;
+            color: #ffc107;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary py-3">
+    <div class="container">
+
+        <a
+            href="/student/dashboard"
+            class="navbar-brand fw-bold"
+        >
+            OTMS Student Dashboard
+        </a>
+
+        <a
+            href="/logout"
+            class="btn btn-outline-light"
+        >
+            <i class="fa-solid fa-right-from-bracket me-1"></i>
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <div class="card review-card border-0 shadow-sm">
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="d-flex justify-content-between align-items-start mb-4">
+
+                <div>
+                    <h1 class="fw-bold mb-2">
+                        Leave a Review
+                    </h1>
+
+                    <p class="text-secondary mb-0">
+                        Share your experience with your tutor.
+                    </p>
+                </div>
+
+                <a
+                    href="/student/bookings"
+                    class="btn btn-outline-primary"
+                >
+                    <i class="fa-solid fa-arrow-left me-1"></i>
+                    Back
+                </a>
+
+            </div>
+
+            <% if (error) { %>
+
+                <div class="alert alert-danger">
+                    <%= error %>
+                </div>
+
+            <% } %>
+
+            <div class="border rounded p-3 mb-4 bg-light">
+
+                <p class="mb-2">
+                    <strong>Subject:</strong>
+                    <%= booking.Subject %>
+                </p>
+
+                <p class="mb-2">
+                    <strong>Date:</strong>
+
+                    <%= new Date(
+                        booking.SessionDate
+                    ).toLocaleDateString("en-US") %>
+                </p>
+
+                <p class="mb-0">
+                    <strong>Time:</strong>
+
+                    <%= new Date(
+                        booking.StartTime
+                    ).toLocaleTimeString("en-US", {
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    }) %>
+
+                    -
+
+                    <%= new Date(
+                        booking.EndTime
+                    ).toLocaleTimeString("en-US", {
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    }) %>
+                </p>
+
+            </div>
+
+            <form
+                action="/student/bookings/<%= booking.BookingID %>/review"
+                method="POST"
+            >
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+                        Rating
+                    </label>
+
+                    <div class="star-option">
+
+                        <input
+                            type="radio"
+                            id="rating1"
+                            name="rating"
+                            value="1"
+                            required
+                        >
+                        <label for="rating1" title="1 star">
+                            ★
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="rating2"
+                            name="rating"
+                            value="2"
+                        >
+                        <label for="rating2" title="2 stars">
+                            ★★
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="rating3"
+                            name="rating"
+                            value="3"
+                        >
+                        <label for="rating3" title="3 stars">
+                            ★★★
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="rating4"
+                            name="rating"
+                            value="4"
+                        >
+                        <label for="rating4" title="4 stars">
+                            ★★★★
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="rating5"
+                            name="rating"
+                            value="5"
+                        >
+                        <label for="rating5" title="5 stars">
+                            ★★★★★
+                        </label>
+
+                    </div>
+
+                    <small class="text-secondary">
+                        Select a rating from 1 to 5 stars.
+                    </small>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label
+                        for="review"
+                        class="form-label fw-bold"
+                    >
+                        Review
+                    </label>
+
+                    <textarea
+                        id="review"
+                        name="review"
+                        class="form-control"
+                        rows="6"
+                        maxlength="1000"
+                        placeholder="Describe your experience with the tutor"
+                    ></textarea>
+
+                    <div class="form-text">
+                        Maximum 1000 characters.
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                >
+                    <i class="fa-solid fa-star me-1"></i>
+                    Submit Review
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+></script>
+
+</body>
+</html>
