@@ -248,6 +248,58 @@ exports.login = async (req, res) => {
             );
         }
 
+        /*
+            DEF-01 fix: the login controller previously only
+            checked that email/password were non-empty, with no
+            format validation. A malformed email (e.g. missing
+            "@" or domain) would still reach User.findByEmail().
+            See D6 Section 6.6, TC-L04/TC-L05/TC-L12.
+        */
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            return res.status(400).render(
+                "login",
+                {
+                    error:
+                        "Please enter a valid email address.",
+                    email
+                }
+            );
+        }
+
+        /*
+            DEF-02 fix: Users.Email is NVARCHAR(255); nothing
+            previously stopped an oversized value from reaching
+            the database query. See D6 TC-L13/TC-L14/TC-L15.
+        */
+        if (email.length > 255) {
+            return res.status(400).render(
+                "login",
+                {
+                    error:
+                        "Email must not exceed 255 characters.",
+                    email: ""
+                }
+            );
+        }
+
+        /*
+            DEF-03 fix: no upper bound previously existed on the
+            login password length before it was passed into
+            bcrypt.compare(). See D6 TC-L17/TC-L18.
+        */
+        if (password.length > 255) {
+            return res.status(400).render(
+                "login",
+                {
+                    error:
+                        "Password must not exceed 255 characters.",
+                    email
+                }
+            );
+        }
+
         const user =
             await User.findByEmail(email);
 
