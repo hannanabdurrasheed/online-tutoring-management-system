@@ -1,7 +1,7 @@
 {
   "name": "online-tutoring-management-system",
   "version": "1.0.0",
-  "description": "Online Tutoring Management System built with Node.js, Express, EJS, and MySQL",
+ "description": "Online Tutoring Management System built with Node.js, Express, EJS, and Microsoft SQL Server"
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
